@@ -163,11 +163,8 @@ async function readStoreFromBlob(): Promise<SiteStore | null> {
     if (!res.ok) return null;
     const parsed = (await res.json()) as Partial<SiteStore>;
     return mergeStore(parsed);
-  } catch (e) {
-    const msg = e instanceof Error ? e.message : "";
-    if (msg.includes("does not exist")) {
-      throw new Error(blobSetupHint());
-    }
+  } catch {
+    /* File belum ada di Blob atau env belum valid — fallback ke data/store.json */
     return null;
   }
 }

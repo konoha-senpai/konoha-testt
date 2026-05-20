@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import {
   getArticleBySlug,
@@ -89,10 +90,13 @@ export default async function ArticlePage({ params }: Props) {
             ← Kembali ke beranda
           </Link>
           {article.cover && (
-            <img
+            <Image
               src={article.cover}
               alt={article.title}
+              width={1120}
+              height={400}
               className="article-cover-hero"
+              unoptimized
             />
           )}
           <div className="article-meta">

@@ -47,10 +47,13 @@ export default async function HomePage() {
           </div>
           <div className="hero-visual">
             {site.heroImage ? (
-              <img
+              <Image
                 src={site.heroImage}
                 alt="AlfaGaming hero"
+                width={560}
+                height={320}
                 className="hero-image"
+                unoptimized
               />
             ) : (
               <Image

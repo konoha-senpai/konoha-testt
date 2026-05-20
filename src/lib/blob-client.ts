@@ -1,13 +1,11 @@
-import type { PutCommandOptions } from "@vercel/blob";
-
 /**
  * Opsi auth Blob — token eksplisit diutamakan agar tidak bentrok OIDC + store id lama.
  * Lihat: https://vercel.com/docs/vercel-blob/using-blob-sdk#authentication
  */
-export function getBlobClientOptions(): Pick<
-  PutCommandOptions,
-  "token" | "storeId"
-> {
+export function getBlobClientOptions(): {
+  token?: string;
+  storeId?: string;
+} {
   const token = process.env.BLOB_READ_WRITE_TOKEN?.trim();
   if (token) {
     return { token };
