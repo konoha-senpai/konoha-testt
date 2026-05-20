@@ -47,6 +47,20 @@ Di Vercel, filesystem **tidak bisa ditulis**. Agar panel admin bisa simpan link/
 
 Tanpa Blob, simpan dari `/admin` akan error 500.
 
+### Error: "Vercel Blob: This store does not exist"
+
+Environment variable Blob **tidak cocok** dengan store yang aktif. Perbaikan:
+
+1. **Project** (bukan halaman Blob) → **Settings** → **Environment Variables**
+2. **Hapus** semua variable ini (Production + Preview):  
+   `BLOB_READ_WRITE_TOKEN`, `BLOB_STORE_ID`, `BLOB_WEBHOOK_PUBLIC_KEY`
+3. Buka **Storage** → Blob store Anda → tab **Projects** → **Connect to Project** lagi
+4. **Deployments** → **Redeploy** (centang **Use existing Build Cache** = OFF)
+5. Cek lagi env: harus ada `BLOB_READ_WRITE_TOKEN` dan `BLOB_STORE_ID` yang **baru**
+6. `/admin` → simpan ulang
+
+Setelah deploy, login `/admin` lalu buka `/api/admin/blob-status` untuk cek env terpasang.
+
 **Alternatif cepat (hanya link tombol):** set di Vercel → Settings → Environment Variables:
 
 ```

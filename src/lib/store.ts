@@ -2,6 +2,11 @@ import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
 import { head, put } from "@vercel/blob";
+import {
+  blobSetupHint,
+  getBlobClientOptions,
+  hasBlobConfigured,
+} from "./blob-client";
 import { siteConfig } from "../../site.config";
 
 const storePath = path.join(process.cwd(), "data", "store.json");
@@ -133,7 +138,7 @@ function canWriteFilesystem(): boolean {
 }
 
 function hasBlobStorage(): boolean {
-  return Boolean(process.env.BLOB_READ_WRITE_TOKEN);
+  return hasBlobConfigured();
 }
 
 function readStoreFromFile(): SiteStore | null {
@@ -151,23 +156,38 @@ function readStoreFromFile(): SiteStore | null {
 async function readStoreFromBlob(): Promise<SiteStore | null> {
   if (!hasBlobStorage()) return null;
   try {
-    const meta = await head(BLOB_STORE_PATH);
+    const meta = await head(BLOB_STORE_PATH, {
+      ...getBlobClientOptions(),
+    });
     const res = await fetch(meta.url);
     if (!res.ok) return null;
     const parsed = (await res.json()) as Partial<SiteStore>;
     return mergeStore(parsed);
-  } catch {
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : "";
+    if (msg.includes("does not exist")) {
+      throw new Error(blobSetupHint());
+    }
     return null;
   }
 }
 
 async function writeStoreToBlob(store: SiteStore): Promise<void> {
-  await put(BLOB_STORE_PATH, JSON.stringify(store, null, 2), {
-    access: "public",
-    addRandomSuffix: false,
-    allowOverwrite: true,
-    contentType: "application/json",
-  });
+  try {
+    await put(BLOB_STORE_PATH, JSON.stringify(store, null, 2), {
+      access: "public",
+      addRandomSuffix: false,
+      allowOverwrite: true,
+      contentType: "application/json",
+      ...getBlobClientOptions(),
+    });
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : "";
+    if (msg.includes("does not exist")) {
+      throw new Error(blobSetupHint());
+    }
+    throw e;
+  }
 }
 
 function writeStoreToFile(store: SiteStore): void {
@@ -257,6 +277,7 @@ export async function saveFaviconFile(buffer: Buffer): Promise<string> {
       addRandomSuffix: false,
       allowOverwrite: true,
       contentType: "image/png",
+      ...getBlobClientOptions(),
     });
     return url;
   }
@@ -272,6 +293,7 @@ export async function saveLogoFile(buffer: Buffer): Promise<string> {
       addRandomSuffix: false,
       allowOverwrite: true,
       contentType: "image/png",
+      ...getBlobClientOptions(),
     });
     return url;
   }
