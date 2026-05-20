@@ -75,6 +75,13 @@ Lalu redeploy — tombol Daftar/Login/Explore langsung berubah tanpa panel.
 
 Edit `site.config.ts` atau lewat panel admin.
 
+## Panduan pemula Vercel Blob
+
+Bingung dengan contoh kode `AvatarUploadPage` di dashboard Vercel?  
+Baca **[PANDUAN-VERCEL-BLOB.md](./PANDUAN-VERCEL-BLOB.md)** — penjelasan bahasa Indonesia, langkah demi langkah.
+
+Ringkas: **tidak perlu** copy contoh itu. Cukup pasang `BLOB_READ_WRITE_TOKEN` di Vercel → redeploy → kelola lewat `/admin`.
+
 ## Development
 
 ```powershell
