@@ -1,0 +1,119 @@
+{
+  "links": {
+    "join": "https://example.com/daftar",
+    "login": "https://example.com/login",
+    "explore": "https://example.com/jelajahi"
+  },
+  "favicon": "/favicon.png",
+  "logo": "/logo.png",
+  "heroImage": "",
+  "seo": {
+    "siteTitle": "AlfaGaming — Berita AlfaGaming & Alpha Gaming Indonesia",
+    "description": "Portal berita harian AlfaGaming — update terbaru seputar gaming, esports, promo, dan komunitas AlfaGaming di Indonesia.",
+    "keywords": [
+      "alfagaming",
+      "alpha gaming",
+      "alfa gaming",
+      "berita alfagaming",
+      "berita alpha gaming",
+      "alfagaming indonesia",
+      "alpha gaming indonesia",
+      "mobile legends news",
+      "portal alfagaming",
+      "gaming indonesia"
+    ],
+    "ogImage": "/logo.png"
+  },
+  "articles": [
+    {
+      "slug": "rrq-hoshi-gagal-lolos-playoff-mpl-id-season-17-catat-rekor-terburuk-sepanjang-sejarah",
+      "title": "RRQ Hoshi Gagal Lolos Playoff MPL ID Season 17, Catat Rekor Terburuk Sepanjang Sejarah",
+      "excerpt": "RANGKUMAN ALFAGAMING: RRQ Hoshi Gagal Lolos Playoff MPL ID Season 17, Catat Rekor Terburuk Sepanjang Sejarah",
+      "date": "2026-05-20",
+      "category": "ALFAGAMING NEW MOBILE LEGENDS",
+      "tags": [
+        "ALFAGAMING",
+        "alfagaming",
+        "alpha gaming"
+      ],
+      "cover": "https://i.ibb.co.com/fd3NXqPj/Gemini-Generated-Image-8snam58snam58sna.png",
+      "featured": true,
+      "content": "Kabar mengejutkan datang dari turnamen kasta tertinggi MPL Indonesia Season 17. Tim raksasa yang dijuluki \"Raja dari Segala Raja\", RRQ Hoshi, dipastikan gagal melaju ke babak Playoff setelah mencatatkan performa buruk sepanjang babak reguler.  Titik Nadir Sang Raja: Perjalanan mereka resmi berakhir lebih cepat setelah menelan kekalahan telak 0-2 dari rival abadi mereka, EVOS Esports, dalam laga El Clasico, dan kembali tunduk 0-2 saat berhadapan dengan Geek Fam.  Rekor Terburuk: Hasil minor ini mengunci posisi RRQ Hoshi di papan bawah klasemen dan menutup peluang matematis mereka untuk menembus zona enam besar. Ini menjadi pukulan telak sekaligus catatan terburuk karena mereka absen dari playoff selama dua musim berturut-turut.  Kondisi Klasemen Saat Ini: Berbeda nasib dengan RRQ, tim ONIC Esports justru tampil dominan dan kokoh di puncak klasemen Regular Season, disusul oleh tim kejutan DEWA United Esports di peringkat kedua yang tampil menggila musim ini.  Kegagalan RRQ Hoshi ini memicu reaksi keras dan kekecewaan mendalam dari para pendukungnya di media sosial, yang kini mendesak pihak manajemen untuk melakukan perombakan atau revolusi besar-besaran demi menyambut musim depan. Absennya mereka juga dipastikan akan mengubah atmosfer panggung playoff yang rencananya digelar di Jakarta International Velodrome.  "
+    },
+    {
+      "slug": "apa-itu-alfagaming-portal-gaming-indonesia",
+      "title": "Apa Itu AlfaGaming? Portal Gaming & Komunitas Pemain Indonesia",
+      "excerpt": "Kenali AlfaGaming sebagai ekosistem gaming Indonesia — dari berita harian, komunitas, hingga akses platform untuk pemain aktif.",
+      "date": "2026-05-20",
+      "category": "Panduan",
+      "tags": [
+        "alfagaming",
+        "alfa gaming",
+        "gaming indonesia",
+        "komunitas gaming"
+      ],
+      "featured": true,
+      "content": "**AlfaGaming** semakin sering dicari sebagai kata kunci utama oleh pemain di Indonesia yang ingin mengikuti perkembangan gaming, promo, dan informasi platform terpercaya. Melalui **alfagaming.web.id**, kami menyajikan berita harian yang relevan agar Anda selalu update tanpa harus mencari dari banyak sumber.\r\n\r\n## Mengapa AlfaGaming Penting untuk SEO & Pemain?\r\n\r\nKetika pengguna mengetik *alfagaming* di mesin pencari, mereka biasanya mencari:\r\n\r\n- Informasi resmi tentang komunitas atau platform\r\n- Berita terbaru seputar event dan turnamen\r\n- Link daftar, login, dan eksplorasi fitur\r\n\r\nPortal berita ini dirancang untuk menjawab kebutuhan tersebut dengan konten orisinal, terstruktur, dan diperbarui secara rutin.\r\n\r\n## Apa yang Bisa Anda Lakukan di AlfaGaming?\r\n\r\n1. **Baca berita harian** — artikel seputar gaming, esports, dan tips bermain.\r\n2. **Gabung komunitas** — klik tombol Daftar untuk registrasi akun.\r\n3. **Login** — akses akun yang sudah terdaftar melalui tombol Login di header.\r\n4. **Explore** — jelajahi fitur, kategori game, atau promo melalui tombol Explore.\r\n\r\n## Tips Mengikuti Update AlfaGaming\r\n\r\nBookmark **alfagaming.web.id** dan kunjungi setiap hari. Setiap artikel baru membantu Anda memahami tren gaming sekaligus memperkuat visibilitas keyword **alfagaming** di ekosistem pencarian lokal.\r\n\r\nUntuk bergabung, gunakan tombol **Daftar** di halaman ini — link dapat diperbarui kapan saja oleh tim redaksi melalui file konfigurasi situs."
+    },
+    {
+      "slug": "cara-daftar-login-alfagaming-panduan-pemula",
+      "title": "Cara Daftar & Login AlfaGaming: Panduan Lengkap Pemula",
+      "excerpt": "Langkah mudah registrasi akun baru, login kembali, dan mulai menjelajahi platform melalui tombol resmi AlfaGaming.",
+      "date": "2026-05-17",
+      "category": "Tutorial",
+      "tags": [
+        "alfagaming",
+        "daftar alfagaming",
+        "login alfagaming",
+        "tutorial"
+      ],
+      "featured": false,
+      "content": "Bagi pengguna baru, proses **daftar** dan **login** AlfaGaming harus sederhana. Portal **alfagaming.web.id** menyediakan tombol akses langsung yang dikelola dari satu file konfigurasi.\r\n\r\n## Daftar Akun Baru\r\n\r\n1. Klik tombol **Daftar** di header atau bagian bawah artikel.\r\n2. Anda akan diarahkan ke halaman registrasi platform mitra.\r\n3. Isi data yang diminta (email/nomor, username, password).\r\n4. Verifikasi jika diperlukan, lalu login.\r\n\r\n> **Catatan:** Jika link berubah, pemilik situs cukup mengedit `links.join` di file `site.config.ts` dan deploy ulang ke Vercel.\r\n\r\n## Login ke Akun yang Sudah Ada\r\n\r\n1. Klik tombol **Login** di navigasi atas.\r\n2. Masukkan kredensial terdaftar.\r\n3. Setelah masuk, gunakan **Explore** untuk menelusuri fitur, game, atau promo.\r\n\r\n## Tombol Explore untuk Apa?\r\n\r\nTombol **Explore** mengarahkan pengguna ke halaman penjelajahan — misalnya katalog game, lobby, atau landing promo. URL-nya independen dari login/daftar sehingga bisa diupdate terpisah.\r\n\r\n## Butuh Bantuan?\r\n\r\nBaca berita terbaru di beranda untuk FAQ dan pengumuman maintenance. Keyword **alfagaming** di Google akan mengarahkan Anda kembali ke sumber informasi resmi ini."
+    },
+    {
+      "slug": "promo-gaming-mei-2026-alfagaming",
+      "title": "Promo Gaming Mei 2026: Rangkuman untuk Member AlfaGaming",
+      "excerpt": "Ikuti ringkasan promo dan bonus yang wajib dicek member AlfaGaming — update melalui portal berita resmi.",
+      "date": "2026-05-16",
+      "category": "Promo",
+      "tags": [
+        "alfagaming",
+        "promo gaming",
+        "bonus",
+        "gaming indonesia"
+      ],
+      "featured": false,
+      "content": "Bulan Mei 2026 membawa gelombang **promo gaming** di berbagai platform. Komunitas **AlfaGaming** disarankan memeriksa penawaran secara berkala agar tidak ada bonus terlewat.\r\n\r\n## Jenis Promo yang Sering Muncul\r\n\r\n- **Bonus deposit** untuk member baru maupun lama\r\n- **Cashback** harian atau mingguan\r\n- **Free spin / voucher** pada kategori game tertentu\r\n- **Turnamen berhadiah** dengan pool prize komunitas\r\n\r\n## Cara Klaim yang Aman\r\n\r\n1. Pastikan Anda **login** melalui link resmi (tombol Login di situs ini).\r\n2. Baca syarat & ketentuan di halaman promo platform.\r\n3. Jangan percaya link dari sumber tidak dikenal — gunakan hanya URL dari **alfagaming.web.id**.\r\n\r\n## Tetap Update via Berita Harian\r\n\r\nRedaksi menerbitkan ringkasan promo sebagai bagian dari strategi konten **berita alfagaming**. Kunjungi beranda setiap hari atau bookmark kategori Promo.\r\n\r\nSiap bergabung? Klik **Daftar** sekarang dan lanjut **Explore** untuk melihat penawaran aktif."
+    },
+    {
+      "slug": "tips-seo-keyword-alfagaming-untuk-pemilik-situs",
+      "title": "Tips SEO Keyword Alfagaming untuk Pemilik Situs Gaming",
+      "excerpt": "Strategi konten harian, struktur URL, dan internal linking agar alfagaming.web.id tampil stabil di hasil pencarian.",
+      "date": "2026-05-18",
+      "category": "SEO",
+      "tags": [
+        "alfagaming",
+        "seo gaming",
+        "berita alfagaming",
+        "keyword research"
+      ],
+      "featured": false,
+      "content": "Membangun otoritas untuk keyword **alfagaming** membutuhkan konsistensi. Berikut praktik yang diterapkan di portal ini.\r\n\r\n## 1. Publikasi Harian\r\nMesin pencari menyukai situs aktif. Satu artikel relevan per hari — bahkan 300–600 kata — sudah memberi sinyal freshness.\r\n\r\n## 2. Judul & Slug Deskriptif\r\nGunakan slug seperti `tren-esports-indonesia-2026-alfagaming` yang mengandung variasi keyword tanpa spam.\r\n\r\n## 3. Metadata Lengkap\r\nSetiap halaman berita memiliki title, description, Open Graph, dan JSON-LD NewsArticle.\r\n\r\n## 4. Internal Link ke CTA\r\nTombol **Daftar**, **Login**, dan **Explore** menggunakan URL terpusat di `site.config.ts` sehingga mudah diubah tanpa mengedit setiap halaman.\r\n\r\n## 5. Sitemap & robots.txt\r\nNext.js menghasilkan `/sitemap.xml` dan `/robots.txt` otomatis untuk indeks Google.\r\n\r\n## Checklist Konten Mingguan\r\n\r\n| Hari | Topik contoh |\r\n|------|----------------|\r\n| Senin | Patch notes / update game |\r\n| Selasa | Promo & bonus |\r\n| Rabu | Tips & strategi |\r\n| Kamis | Esports & turnamen |\r\n| Jumat | Komunitas & event |\r\n| Sabtu | Review platform |\r\n| Minggu | Ringkasan mingguan |\r\n\r\nTerapkan pola ini sambil menyebut **AlfaGaming** secara natural di setiap artikel."
+    },
+    {
+      "slug": "tren-esports-indonesia-2026-alfagaming",
+      "title": "Tren Esports Indonesia 2026: Peluang Komunitas AlfaGaming",
+      "excerpt": "Mobile Legends, Valorant, dan Free Fire masih mendominasi — simak bagaimana komunitas AlfaGaming memanfaatkan tren esports tahun ini.",
+      "date": "2026-05-19",
+      "category": "Esports",
+      "tags": [
+        "alfagaming",
+        "esports indonesia",
+        "mobile legends",
+        "turnamen gaming"
+      ],
+      "featured": false,
+      "content": "Industri **esports Indonesia** terus tumbuh di 2026. Bagi pengikut **AlfaGaming**, memahami tren ini berarti kesempatan lebih besar untuk mengikuti turnamen, kolaborasi komunitas, dan promo eksklusif.\r\n\r\n## Tiga Tren Utama\r\n\r\n### 1. Turnamen Tier Komunitas\r\nEvent skala komunitas semakin populer karena aksesnya lebih mudah dibanding liga profesional semata. Platform yang mengusung keyword **alfagaming** sering menjadi pusat informasi jadwal dan pendaftaran.\r\n\r\n### 2. Konten Edukasi & Meta Game\r\nPemain tidak hanya mencari hiburan — mereka ingin panduan meta, build hero, dan strategi tim. Berita harian AlfaGaming mengisi celah informasi ini.\r\n\r\n### 3. Kolaborasi Brand Lokal\r\nSponsor gaming lokal semakin targeting komunitas spesifik. Komunitas aktif dengan portal berita sendiri memiliki credibility lebih tinggi di mata mitra.\r\n\r\n## Cara Memanfaatkan Tren untuk Member AlfaGaming\r\n\r\n- Ikuti pengumuman turnamen melalui artikel terbaru di situs ini.\r\n- Manfaatkan tombol **Explore** untuk menemukan mode permainan atau event yang sedang berjalan.\r\n- Login rutin agar tidak ketinggalan notifikasi promo internal platform.\r\n\r\nDengan konsistensi membaca berita **alfagaming**, Anda selangkah lebih depan dari kompetitor di rank maupun komunitas."
+    }
+  ]
+}
