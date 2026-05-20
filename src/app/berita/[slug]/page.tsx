@@ -27,13 +27,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const url = `${site.siteUrl}/berita/${slug}`;
   const keywords = [
     "alfagaming",
+    "alfagaminghub",
     "alpha gaming",
     "alfa gaming",
+    "alfa gaming hub",
     ...article.tags,
   ];
 
   return {
-    title: `${article.title} | Alfagaming & Alpha Gaming`,
+    title: `${article.title} | Alfagaminghub & Alfagaming`,
     description: article.excerpt,
     keywords,
     openGraph: {
@@ -74,7 +76,7 @@ export default async function ArticlePage({ params }: Props) {
       name: site.name,
       logo: { "@type": "ImageObject", url: publisherLogo },
     },
-    keywords: ["alfagaming", "alpha gaming", ...article.tags].join(", "),
+    keywords: ["alfagaming", "alfagaminghub", "alpha gaming", ...article.tags].join(", "),
     mainEntityOfPage: `${site.siteUrl}/berita/${slug}`,
   };
 

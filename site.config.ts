@@ -3,24 +3,30 @@
  * Deploy ulang ke Vercel setelah mengedit (atau trigger redeploy).
  */
 export const siteConfig = {
-  name: "AlfaGaming",
+  name: "AlfaGaming Hub",
   domain: "alfagaming.web.id",
   description:
-    "Portal berita harian AlfaGaming — update terbaru seputar gaming, esports, promo, dan komunitas AlfaGaming di Indonesia.",
+    "AlfaGaming Hub (alfagaminghub) — portal berita harian alfagaming, alpha gaming, Mobile Legends, esports, dan komunitas gaming Indonesia.",
   keywords: [
     "alfagaming",
+    "alfagaminghub",
+    "alfa gaming hub",
+    "alfagaming hub",
     "alpha gaming",
     "alfa gaming",
     "berita alfagaming",
-    "berita alpha gaming",
+    "berita alfagaminghub",
     "alfagaming indonesia",
+    "alfagaminghub indonesia",
+    "portal alfagaming",
+    "portal alfagaminghub",
+    "mobile legends news",
     "gaming indonesia",
     "esports indonesia",
-    "mobile legends news",
     "komunitas gaming",
   ],
   locale: "id_ID",
-  author: "Redaksi AlfaGaming",
+  author: "Redaksi AlfaGaming Hub",
 
   /** Tombol aksi — ganti URL di bawah ini kapan saja */
   links: {

@@ -8,19 +8,24 @@
   "logo": "/logo.png",
   "heroImage": "",
   "seo": {
-    "siteTitle": "AlfaGaming — Berita AlfaGaming & Alpha Gaming Indonesia",
-    "description": "Portal berita harian AlfaGaming — update terbaru seputar gaming, esports, promo, dan komunitas AlfaGaming di Indonesia.",
+    "siteTitle": "AlfaGaming Hub — Portal Berita Alfagaming & Alfagaminghub Indonesia",
+    "description": "AlfaGaming Hub (alfagaminghub) — portal berita harian alfagaming, alpha gaming, Mobile Legends, esports, dan komunitas gaming Indonesia di alfagaming.web.id.",
     "keywords": [
       "alfagaming",
+      "alfagaminghub",
+      "alfa gaming hub",
+      "alfagaming hub",
       "alpha gaming",
       "alfa gaming",
       "berita alfagaming",
-      "berita alpha gaming",
+      "berita alfagaminghub",
       "alfagaming indonesia",
-      "alpha gaming indonesia",
-      "mobile legends news",
+      "alfagaminghub indonesia",
       "portal alfagaming",
-      "gaming indonesia"
+      "portal alfagaminghub",
+      "mobile legends news",
+      "gaming indonesia",
+      "esports indonesia"
     ],
     "ogImage": "/logo.png"
   },

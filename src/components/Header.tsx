@@ -20,11 +20,14 @@ export async function Header() {
             unoptimized={isRemoteLogo}
           />
           <span className="logo-text">
-            <strong>ALFA GAMING</strong>
-            <small>Mobile Legends News Portal</small>
+            <strong>ALFA GAMING HUB</strong>
+            <small>Alfagaming · Alfagaminghub News</small>
           </span>
         </Link>
         <nav className="nav-actions" aria-label="Navigasi utama">
+          <Link href="/alfagaminghub" className="btn btn-ghost">
+            Hub
+          </Link>
           <a
             href={links.explore}
             className="btn btn-ghost"

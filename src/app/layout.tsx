@@ -9,6 +9,7 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSiteSettings();
+  const ogImage = site.seo.ogImage;
 
   return {
     metadataBase: new URL(site.siteUrl),
@@ -18,7 +19,12 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     description: site.seo.description,
     keywords: site.seo.keywords,
-    authors: [{ name: "Redaksi AlfaGaming" }],
+    applicationName: site.name,
+    authors: [{ name: site.author, url: site.siteUrl }],
+    creator: site.author,
+    publisher: site.name,
+    category: "gaming",
+    formatDetection: { email: false, address: false, telephone: false },
     icons: {
       icon: site.favicon,
       apple: "/apple-icon.png",
@@ -30,20 +36,40 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: site.name,
       title: site.seo.siteTitle,
       description: site.seo.description,
-      images: [{ url: site.seo.ogImage }],
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: `${site.name} — alfagaming & alfagaminghub Indonesia`,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: site.seo.siteTitle,
       description: site.seo.description,
-      images: [site.seo.ogImage],
+      images: [ogImage],
     },
     robots: {
       index: true,
       follow: true,
-      googleBot: { index: true, follow: true },
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-video-preview": -1,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
     },
-    alternates: { canonical: site.siteUrl },
+    alternates: {
+      canonical: site.siteUrl,
+      languages: { "id-ID": site.siteUrl },
+    },
+    other: {
+      "geo.region": "ID",
+      "content-language": "id",
+    },
   };
 }
 
@@ -54,6 +80,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="id">
+      <head>
+        <link rel="alternate" hrefLang="id" href="https://alfagaming.web.id" />
+        <link rel="alternate" hrefLang="x-default" href="https://alfagaming.web.id" />
+      </head>
       <body>
         <SeoJsonLd />
         <Header />

@@ -18,13 +18,14 @@ export default async function HomePage() {
         <div className="container hero-grid">
           <div>
             <h1>
-              Berita Harian <span>AlfaGaming</span> &amp; Alpha Gaming
+              Berita Harian <span>AlfaGaming Hub</span> — Alfagaming &amp;
+              Alfagaminghub
             </h1>
             <p className="hero-lead">
-              Portal resmi alfagaming.web.id — update Mobile Legends, esports,
-              promo, dan komunitas gaming Indonesia. Dioptimalkan untuk SEO
-              keyword <strong>alfagaming</strong> dan{" "}
-              <strong>alpha gaming</strong>.
+              Portal resmi alfagaming.web.id — pusat berita{" "}
+              <strong>alfagaming</strong>, <strong>alfagaminghub</strong>, dan{" "}
+              <strong>alpha gaming</strong> Indonesia. Update Mobile Legends,
+              esports, promo, dan komunitas setiap hari.
             </p>
             <div className="hero-cta">
               <a
@@ -74,12 +75,11 @@ export default async function HomePage() {
         <div className="container">
           <div className="seo-banner">
             <p>
-              <strong>alfagaming.web.id</strong> adalah portal berita Mobile
-              Legends &amp; gaming Indonesia. Kami mempublikasikan artikel
-              harian untuk kata kunci <strong>alfagaming</strong>,{" "}
-              <strong>alpha gaming</strong>, <strong>alfa gaming</strong>, dan
-              topik komunitas pemain — agar Anda menemukan informasi terpercaya
-              setiap hari di hasil pencarian Google.
+              <strong>alfagaming.web.id</strong> / <strong>AlfaGaming Hub</strong>{" "}
+              adalah portal berita Mobile Legends &amp; gaming Indonesia untuk
+              keyword <strong>alfagaming</strong>, <strong>alfagaminghub</strong>
+              , <strong>alpha gaming</strong>, dan komunitas pemain.{" "}
+              <a href="/alfagaminghub">Pelajari alfagaminghub →</a>
             </p>
           </div>
 
