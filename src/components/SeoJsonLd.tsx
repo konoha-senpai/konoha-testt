@@ -1,14 +1,18 @@
 import { getSiteSettings } from "@/lib/site";
 
-export function SeoJsonLd() {
-  const site = getSiteSettings();
+export async function SeoJsonLd() {
+  const site = await getSiteSettings();
+
+  const logoUrl = site.logo.startsWith("http")
+    ? site.logo
+    : `${site.siteUrl}${site.logo}`;
 
   const org = {
     "@context": "https://schema.org",
     "@type": "NewsMediaOrganization",
     name: site.name,
     url: site.siteUrl,
-    logo: `${site.siteUrl}${site.logo}`,
+    logo: logoUrl,
     description: site.seo.description,
     keywords: site.seo.keywords.join(", "),
     sameAs: [],

@@ -13,13 +13,14 @@ type Props = { params: Promise<{ slug: string }> };
 export const dynamic = "force-dynamic";
 
 export async function generateStaticParams() {
-  return getArticleSlugs().map((slug) => ({ slug }));
+  const slugs = await getArticleSlugs();
+  return slugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const article = await getArticleBySlug(slug);
-  const site = getSiteSettings();
+  const site = await getSiteSettings();
   if (!article) return { title: "Artikel tidak ditemukan" };
 
   const url = `${site.siteUrl}/berita/${slug}`;
@@ -41,7 +42,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       publishedTime: article.date,
       url,
       tags: keywords,
-      images: article.cover ? [{ url: article.cover }] : [{ url: site.seo.ogImage }],
+      images: article.cover
+        ? [{ url: article.cover }]
+        : [{ url: site.seo.ogImage }],
     },
     alternates: { canonical: url },
   };
@@ -50,8 +53,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ArticlePage({ params }: Props) {
   const { slug } = await params;
   const article = await getArticleBySlug(slug);
-  const site = getSiteSettings();
+  const site = await getSiteSettings();
   if (!article) notFound();
+
+  const publisherLogo = site.logo.startsWith("http")
+    ? site.logo
+    : `${site.siteUrl}${site.logo}`;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -59,12 +66,12 @@ export default async function ArticlePage({ params }: Props) {
     headline: article.title,
     description: article.excerpt,
     datePublished: article.date,
-    image: article.cover || `${site.siteUrl}${site.logo}`,
+    image: article.cover || publisherLogo,
     author: { "@type": "Organization", name: "Redaksi AlfaGaming" },
     publisher: {
       "@type": "Organization",
       name: site.name,
-      logo: { "@type": "ImageObject", url: `${site.siteUrl}${site.logo}` },
+      logo: { "@type": "ImageObject", url: publisherLogo },
     },
     keywords: ["alfagaming", "alpha gaming", ...article.tags].join(", "),
     mainEntityOfPage: `${site.siteUrl}/berita/${slug}`,

@@ -1,8 +1,8 @@
 import { getStore } from "./store";
 import { siteConfig } from "../../site.config";
 
-export function getSiteSettings() {
-  const store = getStore();
+export async function getSiteSettings() {
+  const store = await getStore();
   return {
     name: siteConfig.name,
     domain: siteConfig.domain,

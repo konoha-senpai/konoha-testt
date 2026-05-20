@@ -4,9 +4,9 @@ import { getSiteSettings } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const site = getSiteSettings();
-  const slugs = getArticleSlugs();
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const site = await getSiteSettings();
+  const slugs = await getArticleSlugs();
 
   return [
     {

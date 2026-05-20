@@ -36,7 +36,26 @@ Setelah edit → klik **Simpan Semua Perubahan**.
 
 Data tersimpan di **`data/store.json`**.
 
-> **Deploy Vercel:** filesystem di Vercel tidak permanen. Setelah mengubah di admin lokal, **commit & push** file `data/store.json` dan `public/favicon.png` ke Git agar perubahan ikut ter-deploy.
+### Deploy Vercel — wajib aktifkan Blob Storage
+
+Di Vercel, filesystem **tidak bisa ditulis**. Agar panel admin bisa simpan link/artikel:
+
+1. Buka project di **Vercel Dashboard**
+2. **Storage** → **Create Database / Store** → pilih **Blob**
+3. **Connect** ke project (env `BLOB_READ_WRITE_TOKEN` otomatis terisi)
+4. **Redeploy**
+
+Tanpa Blob, simpan dari `/admin` akan error 500.
+
+**Alternatif cepat (hanya link tombol):** set di Vercel → Settings → Environment Variables:
+
+```
+LINK_JOIN=https://...
+LINK_LOGIN=https://...
+LINK_EXPLORE=https://...
+```
+
+Lalu redeploy — tombol Daftar/Login/Explore langsung berubah tanpa panel.
 
 ## Ubah Link Tombol (alternatif cepat)
 

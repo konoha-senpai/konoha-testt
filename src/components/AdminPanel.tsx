@@ -53,8 +53,16 @@ export function AdminPanel({ initialStore }: Props) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(store),
     });
+    const data = await res.json().catch(() => ({}));
     setLoading(false);
-    setMsg(res.ok ? "Pengaturan disimpan." : "Gagal menyimpan.");
+    if (res.ok) {
+      setMsg("Pengaturan disimpan.");
+    } else {
+      setMsg(
+        (data as { error?: string }).error ||
+          "Gagal menyimpan. Di Vercel: aktifkan Blob Storage (lihat README)."
+      );
+    }
   }
 
   async function uploadFile(type: "favicon" | "logo", file: File) {
@@ -64,16 +72,17 @@ export function AdminPanel({ initialStore }: Props) {
     setLoading(true);
     const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
     setLoading(false);
+    const data = await res.json().catch(() => ({}));
     if (res.ok) {
-      const data = await res.json();
+      const path = (data as { path?: string }).path || "";
       setStore((s) => ({
         ...s,
-        [type === "favicon" ? "favicon" : "logo"]: data.path,
-        seo: type === "logo" ? { ...s.seo, ogImage: data.path } : s.seo,
+        [type === "favicon" ? "favicon" : "logo"]: path,
+        seo: type === "logo" ? { ...s.seo, ogImage: path } : s.seo,
       }));
-      setMsg(`${type} diperbarui.`);
+      setMsg(`${type} diperbarui. Klik Simpan Semua jika perlu.`);
     } else {
-      setMsg("Upload gagal.");
+      setMsg((data as { error?: string }).error || "Upload gagal.");
     }
   }
 

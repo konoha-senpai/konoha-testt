@@ -6,8 +6,10 @@ export const metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function AdminPage() {
-  const store = getStore();
+export const dynamic = "force-dynamic";
+
+export default async function AdminPage() {
+  const store = await getStore();
   return (
     <div className="admin-page">
       <div className="container">

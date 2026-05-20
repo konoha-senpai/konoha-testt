@@ -2,8 +2,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { getSiteSettings } from "@/lib/site";
 
-export function Header() {
-  const { links, name, logo } = getSiteSettings();
+export async function Header() {
+  const { links, name, logo } = await getSiteSettings();
+  const isRemoteLogo = logo.startsWith("http");
 
   return (
     <header className="site-header">
@@ -16,6 +17,7 @@ export function Header() {
             height={48}
             className="logo-img"
             priority
+            unoptimized={isRemoteLogo}
           />
           <span className="logo-text">
             <strong>ALFA GAMING</strong>

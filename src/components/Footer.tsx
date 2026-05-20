@@ -1,8 +1,8 @@
 import { getSiteSettings } from "@/lib/site";
 
-export function Footer() {
+export async function Footer() {
   const year = new Date().getFullYear();
-  const site = getSiteSettings();
+  const site = await getSiteSettings();
 
   return (
     <footer className="site-footer">

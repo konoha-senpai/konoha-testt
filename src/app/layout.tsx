@@ -8,7 +8,7 @@ import "./globals.css";
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const site = getSiteSettings();
+  const site = await getSiteSettings();
 
   return {
     metadataBase: new URL(site.siteUrl),

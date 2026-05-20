@@ -1,11 +1,13 @@
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
+import { head, put } from "@vercel/blob";
 import { siteConfig } from "../../site.config";
 
 const storePath = path.join(process.cwd(), "data", "store.json");
 const articlesDir = path.join(process.cwd(), "content", "articles");
 const publicDir = path.join(process.cwd(), "public");
+const BLOB_STORE_PATH = "alfagaming/store.json";
 
 export type StoreArticle = {
   slug: string;
@@ -69,16 +71,6 @@ function parseTags(raw: unknown): string[] {
   return [];
 }
 
-function slugify(text: string): string {
-  return text
-    .toLowerCase()
-    .replace(/[^a-z0-9\s-]/g, "")
-    .trim()
-    .replace(/\s+/g, "-")
-    .replace(/-+/g, "-")
-    .slice(0, 80);
-}
-
 function importMarkdownArticles(): StoreArticle[] {
   if (!fs.existsSync(articlesDir)) return [];
   return fs
@@ -102,45 +94,154 @@ function importMarkdownArticles(): StoreArticle[] {
     });
 }
 
-export function getStore(): SiteStore {
-  if (!fs.existsSync(storePath)) {
-    const seeded: SiteStore = {
-      ...defaultStore,
-      articles: importMarkdownArticles(),
-    };
-    fs.mkdirSync(path.dirname(storePath), { recursive: true });
-    fs.writeFileSync(storePath, JSON.stringify(seeded, null, 2), "utf8");
-    return seeded;
-  }
-
-  const parsed = JSON.parse(
-    fs.readFileSync(storePath, "utf8")
-  ) as Partial<SiteStore>;
-
-  const store: SiteStore = {
+function mergeStore(parsed: Partial<SiteStore>): SiteStore {
+  return {
     ...defaultStore,
     ...parsed,
     links: { ...defaultStore.links, ...parsed.links },
     seo: { ...defaultStore.seo, ...parsed.seo },
     articles: parsed.articles ?? [],
   };
-
-  if (store.articles.length === 0) {
-    store.articles = importMarkdownArticles();
-    saveStore(store);
-  }
-
-  return store;
 }
 
-export function saveStore(store: SiteStore): void {
+/** Override link dari Environment Variables (Vercel) */
+export function applyEnvLinks(store: SiteStore): SiteStore {
+  const join = process.env.LINK_JOIN;
+  const login = process.env.LINK_LOGIN;
+  const explore = process.env.LINK_EXPLORE;
+  if (!join && !login && !explore) return store;
+  return {
+    ...store,
+    links: {
+      join: join || store.links.join,
+      login: login || store.links.login,
+      explore: explore || store.links.explore,
+    },
+  };
+}
+
+function canWriteFilesystem(): boolean {
+  if (process.env.VERCEL === "1") return false;
+  try {
+    const dir = path.dirname(storePath);
+    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+    fs.accessSync(dir, fs.constants.W_OK);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function hasBlobStorage(): boolean {
+  return Boolean(process.env.BLOB_READ_WRITE_TOKEN);
+}
+
+function readStoreFromFile(): SiteStore | null {
+  if (!fs.existsSync(storePath)) return null;
+  try {
+    const parsed = JSON.parse(
+      fs.readFileSync(storePath, "utf8")
+    ) as Partial<SiteStore>;
+    return mergeStore(parsed);
+  } catch {
+    return null;
+  }
+}
+
+async function readStoreFromBlob(): Promise<SiteStore | null> {
+  if (!hasBlobStorage()) return null;
+  try {
+    const meta = await head(BLOB_STORE_PATH);
+    const res = await fetch(meta.url);
+    if (!res.ok) return null;
+    const parsed = (await res.json()) as Partial<SiteStore>;
+    return mergeStore(parsed);
+  } catch {
+    return null;
+  }
+}
+
+async function writeStoreToBlob(store: SiteStore): Promise<void> {
+  await put(BLOB_STORE_PATH, JSON.stringify(store, null, 2), {
+    access: "public",
+    addRandomSuffix: false,
+    allowOverwrite: true,
+    contentType: "application/json",
+  });
+}
+
+function writeStoreToFile(store: SiteStore): void {
   fs.mkdirSync(path.dirname(storePath), { recursive: true });
   fs.writeFileSync(storePath, JSON.stringify(store, null, 2), "utf8");
 }
 
-export function createSlug(title: string): string {
-  const base = slugify(title);
-  const store = getStore();
+export async function getStore(): Promise<SiteStore> {
+  let store: SiteStore | null = null;
+
+  if (hasBlobStorage()) {
+    store = await readStoreFromBlob();
+  }
+
+  if (!store) {
+    store = readStoreFromFile();
+  }
+
+  if (!store) {
+    store = {
+      ...defaultStore,
+      articles: importMarkdownArticles(),
+    };
+    if (canWriteFilesystem()) {
+      writeStoreToFile(store);
+    }
+  }
+
+  if (store.articles.length === 0) {
+    const imported = importMarkdownArticles();
+    if (imported.length > 0) {
+      store = { ...store, articles: imported };
+      if (canWriteFilesystem()) {
+        writeStoreToFile(store);
+      }
+    }
+  }
+
+  return applyEnvLinks(store);
+}
+
+export async function saveStore(store: SiteStore): Promise<void> {
+  if (hasBlobStorage()) {
+    await writeStoreToBlob(store);
+    if (canWriteFilesystem()) {
+      try {
+        writeStoreToFile(store);
+      } catch {
+        /* mirror ke file opsional */
+      }
+    }
+    return;
+  }
+
+  if (canWriteFilesystem()) {
+    writeStoreToFile(store);
+    return;
+  }
+
+  throw new Error(
+    "Penyimpanan tidak tersedia di server ini. Aktifkan Vercel Blob: Project → Storage → Create Blob Store → Connect, lalu redeploy. Atau set LINK_JOIN, LINK_LOGIN, LINK_EXPLORE di Environment Variables untuk link tombol."
+  );
+}
+
+export async function createSlug(title: string): Promise<string> {
+  const base = title
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, "")
+    .trim()
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-")
+    .slice(0, 80);
+
+  const store = await getStore();
   let slug = base;
   let i = 1;
   while (store.articles.some((a) => a.slug === slug)) {
@@ -150,15 +251,31 @@ export function createSlug(title: string): string {
 }
 
 export async function saveFaviconFile(buffer: Buffer): Promise<string> {
+  if (hasBlobStorage()) {
+    const { url } = await put("alfagaming/favicon.png", buffer, {
+      access: "public",
+      addRandomSuffix: false,
+      allowOverwrite: true,
+      contentType: "image/png",
+    });
+    return url;
+  }
   fs.mkdirSync(publicDir, { recursive: true });
-  const faviconPath = path.join(publicDir, "favicon.png");
-  fs.writeFileSync(faviconPath, buffer);
+  fs.writeFileSync(path.join(publicDir, "favicon.png"), buffer);
   return "/favicon.png";
 }
 
 export async function saveLogoFile(buffer: Buffer): Promise<string> {
+  if (hasBlobStorage()) {
+    const { url } = await put("alfagaming/logo.png", buffer, {
+      access: "public",
+      addRandomSuffix: false,
+      allowOverwrite: true,
+      contentType: "image/png",
+    });
+    return url;
+  }
   fs.mkdirSync(publicDir, { recursive: true });
-  const logoPath = path.join(publicDir, "logo.png");
-  fs.writeFileSync(logoPath, buffer);
+  fs.writeFileSync(path.join(publicDir, "logo.png"), buffer);
   return "/logo.png";
 }

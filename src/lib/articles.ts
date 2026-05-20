@@ -29,18 +29,21 @@ function toMeta(a: StoreArticle): ArticleMeta {
   };
 }
 
-export function getArticleSlugs(): string[] {
-  return getStore().articles.map((a) => a.slug);
+export async function getArticleSlugs(): Promise<string[]> {
+  const store = await getStore();
+  return store.articles.map((a) => a.slug);
 }
 
-export function getAllArticlesMeta(): ArticleMeta[] {
-  return getStore()
-    .articles.map(toMeta)
+export async function getAllArticlesMeta(): Promise<ArticleMeta[]> {
+  const store = await getStore();
+  return store.articles
+    .map(toMeta)
     .sort((a, b) => (a.date < b.date ? 1 : -1));
 }
 
 export async function getArticleBySlug(slug: string): Promise<Article | null> {
-  const item = getStore().articles.find((a) => a.slug === slug);
+  const store = await getStore();
+  const item = store.articles.find((a) => a.slug === slug);
   if (!item) return null;
 
   const contentHtml = await markdownToHtml(item.content);

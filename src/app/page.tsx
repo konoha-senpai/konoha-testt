@@ -5,11 +5,12 @@ import { getSiteSettings } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
-export default function HomePage() {
-  const site = getSiteSettings();
-  const articles = getAllArticlesMeta();
+export default async function HomePage() {
+  const site = await getSiteSettings();
+  const articles = await getAllArticlesMeta();
   const featured = articles.find((a) => a.featured) ?? articles[0];
   const rest = articles.filter((a) => a.slug !== featured?.slug);
+  const isRemoteLogo = site.logo.startsWith("http");
 
   return (
     <>
@@ -59,6 +60,7 @@ export default function HomePage() {
                 height={280}
                 className="hero-logo"
                 priority
+                unoptimized={isRemoteLogo}
               />
             )}
           </div>
