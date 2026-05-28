@@ -1,9 +1,17 @@
+import { Plus_Jakarta_Sans } from "next/font/google";
 import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { SeoJsonLd } from "@/components/SeoJsonLd";
+import { ThemeStyle } from "@/components/ThemeStyle";
 import { getSiteSettings } from "@/lib/site";
 import "./globals.css";
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
 
 export const dynamic = "force-dynamic";
 
@@ -15,14 +23,14 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(site.siteUrl),
     title: {
       default: site.seo.siteTitle,
-      template: `%s | ${site.name}`,
+      template: `%s | ${site.brand.displayName}`,
     },
     description: site.seo.description,
     keywords: site.seo.keywords,
-    applicationName: site.name,
+    applicationName: site.brand.displayName,
     authors: [{ name: site.author, url: site.siteUrl }],
     creator: site.author,
-    publisher: site.name,
+    publisher: site.brand.displayName,
     category: "gaming",
     formatDetection: { email: false, address: false, telephone: false },
     icons: {
@@ -33,7 +41,7 @@ export async function generateMetadata(): Promise<Metadata> {
       type: "website",
       locale: site.locale,
       url: site.siteUrl,
-      siteName: site.name,
+      siteName: site.brand.displayName,
       title: site.seo.siteTitle,
       description: site.seo.description,
       images: [
@@ -41,7 +49,7 @@ export async function generateMetadata(): Promise<Metadata> {
           url: ogImage,
           width: 1200,
           height: 630,
-          alt: `${site.name} — alfagaming & alfagaminghub Indonesia`,
+          alt: `${site.brand.displayName} — konoha game online Indonesia`,
         },
       ],
     },
@@ -73,16 +81,19 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const site = await getSiteSettings();
+
   return (
-    <html lang="id">
+    <html lang="id" className={jakarta.variable}>
       <head>
-        <link rel="alternate" hrefLang="id" href="https://alfagaming.web.id" />
-        <link rel="alternate" hrefLang="x-default" href="https://alfagaming.web.id" />
+        <link rel="alternate" hrefLang="id" href={site.siteUrl} />
+        <link rel="alternate" hrefLang="x-default" href={site.siteUrl} />
+        <ThemeStyle theme={site.theme} />
       </head>
       <body>
         <SeoJsonLd />

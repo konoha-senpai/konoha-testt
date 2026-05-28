@@ -1,50 +1,38 @@
 {
   "links": {
-    "join": "https://example.com/daftar",
-    "login": "https://example.com/login",
-    "explore": "https://example.com/jelajahi"
+    "join": "https://slot.konohaslourtz.web.id/daftar",
+    "login": "https://slot.konohaslourtz.web.id/login",
+    "explore": "https://slot.konohaslourtz.web.id"
   },
   "favicon": "/favicon.png",
   "logo": "/logo.png",
   "heroImage": "",
+  "brand": {
+    "displayName": "KonohaSlourtz",
+    "tagline": "Portal Berita Game, Tips Pro Player, dan Komunitas Esports Terpercaya",
+    "heroTitle": "KonohaSlourtz — Berita Game & Esports No Drama",
+    "heroLead": "Santai, meriah, Gen-Z vibes. Patch note, tips MLBB, build item, jadwal turnamen, dan komunitas esports Indonesia. Gas pol buat naik rank & stay update!"
+  },
+  "theme": {
+    "accent": "#b32019",
+    "accentSecondary": "#e56a1c",
+    "accentTertiary": "#d9a43b",
+    "background": "#170b07",
+    "card": "#24110b",
+    "text": "#f9ead2",
+    "textMuted": "#d8b58b",
+    "wood": "#4a2114"
+  },
   "seo": {
-    "siteTitle": "AlfaGaming Hub — Portal Berita Alfagaming & Alfagaminghub Indonesia",
-    "description": "AlfaGaming Hub (alfagaminghub) — portal berita harian alfagaming, alpha gaming, Mobile Legends, esports, dan komunitas gaming Indonesia di alfagaming.web.id.",
+    "siteTitle": "KonohaSlourtz — Portal Berita Game & Esports Indonesia",
+    "description": "KonohaSlourtz — portal berita game, tips pro player, dan komunitas esports. Tips trik MLBB, patch note, build item, jadwal turnamen gaming Indonesia.",
     "keywords": [
-      "alfagaming",
-      "alfagaminghub",
-      "alfa gaming hub",
-      "alfagaming hub",
-      "alpha gaming",
-      "alfa gaming",
-      "berita alfagaming",
-      "berita alfagaminghub",
-      "alfagaming indonesia",
-      "alfagaminghub indonesia",
-      "portal alfagaming",
-      "portal alfagaminghub",
-      "mobile legends news",
-      "gaming indonesia",
-      "esports indonesia"
+      "konohaslourtz",
+      "KonohaSlourtz"
     ],
     "ogImage": "/logo.png"
   },
   "articles": [
-    {
-      "slug": "rrq-hoshi-gagal-lolos-playoff-mpl-id-season-17-catat-rekor-terburuk-sepanjang-sejarah",
-      "title": "RRQ Hoshi Gagal Lolos Playoff MPL ID Season 17, Catat Rekor Terburuk Sepanjang Sejarah",
-      "excerpt": "RANGKUMAN ALFAGAMING: RRQ Hoshi Gagal Lolos Playoff MPL ID Season 17, Catat Rekor Terburuk Sepanjang Sejarah",
-      "date": "2026-05-20",
-      "category": "ALFAGAMING NEW MOBILE LEGENDS",
-      "tags": [
-        "ALFAGAMING",
-        "alfagaming",
-        "alpha gaming"
-      ],
-      "cover": "https://i.ibb.co.com/fd3NXqPj/Gemini-Generated-Image-8snam58snam58sna.png",
-      "featured": true,
-      "content": "Kabar mengejutkan datang dari turnamen kasta tertinggi MPL Indonesia Season 17. Tim raksasa yang dijuluki \"Raja dari Segala Raja\", RRQ Hoshi, dipastikan gagal melaju ke babak Playoff setelah mencatatkan performa buruk sepanjang babak reguler.  Titik Nadir Sang Raja: Perjalanan mereka resmi berakhir lebih cepat setelah menelan kekalahan telak 0-2 dari rival abadi mereka, EVOS Esports, dalam laga El Clasico, dan kembali tunduk 0-2 saat berhadapan dengan Geek Fam.  Rekor Terburuk: Hasil minor ini mengunci posisi RRQ Hoshi di papan bawah klasemen dan menutup peluang matematis mereka untuk menembus zona enam besar. Ini menjadi pukulan telak sekaligus catatan terburuk karena mereka absen dari playoff selama dua musim berturut-turut.  Kondisi Klasemen Saat Ini: Berbeda nasib dengan RRQ, tim ONIC Esports justru tampil dominan dan kokoh di puncak klasemen Regular Season, disusul oleh tim kejutan DEWA United Esports di peringkat kedua yang tampil menggila musim ini.  Kegagalan RRQ Hoshi ini memicu reaksi keras dan kekecewaan mendalam dari para pendukungnya di media sosial, yang kini mendesak pihak manajemen untuk melakukan perombakan atau revolusi besar-besaran demi menyambut musim depan. Absennya mereka juga dipastikan akan mengubah atmosfer panggung playoff yang rencananya digelar di Jakarta International Velodrome.  "
-    },
     {
       "slug": "apa-itu-alfagaming-portal-gaming-indonesia",
       "title": "Apa Itu AlfaGaming? Portal Gaming & Komunitas Pemain Indonesia",
@@ -59,6 +47,22 @@
       ],
       "featured": true,
       "content": "**AlfaGaming** semakin sering dicari sebagai kata kunci utama oleh pemain di Indonesia yang ingin mengikuti perkembangan gaming, promo, dan informasi platform terpercaya. Melalui **alfagaming.web.id**, kami menyajikan berita harian yang relevan agar Anda selalu update tanpa harus mencari dari banyak sumber.\r\n\r\n## Mengapa AlfaGaming Penting untuk SEO & Pemain?\r\n\r\nKetika pengguna mengetik *alfagaming* di mesin pencari, mereka biasanya mencari:\r\n\r\n- Informasi resmi tentang komunitas atau platform\r\n- Berita terbaru seputar event dan turnamen\r\n- Link daftar, login, dan eksplorasi fitur\r\n\r\nPortal berita ini dirancang untuk menjawab kebutuhan tersebut dengan konten orisinal, terstruktur, dan diperbarui secara rutin.\r\n\r\n## Apa yang Bisa Anda Lakukan di AlfaGaming?\r\n\r\n1. **Baca berita harian** — artikel seputar gaming, esports, dan tips bermain.\r\n2. **Gabung komunitas** — klik tombol Daftar untuk registrasi akun.\r\n3. **Login** — akses akun yang sudah terdaftar melalui tombol Login di header.\r\n4. **Explore** — jelajahi fitur, kategori game, atau promo melalui tombol Explore.\r\n\r\n## Tips Mengikuti Update AlfaGaming\r\n\r\nBookmark **alfagaming.web.id** dan kunjungi setiap hari. Setiap artikel baru membantu Anda memahami tren gaming sekaligus memperkuat visibilitas keyword **alfagaming** di ekosistem pencarian lokal.\r\n\r\nUntuk bergabung, gunakan tombol **Daftar** di halaman ini — link dapat diperbarui kapan saja oleh tim redaksi melalui file konfigurasi situs."
+    },
+    {
+      "slug": "apa-itu-alfagaminghub-portal-resmi-alfagaming",
+      "title": "Apa Itu Alfagaminghub? Portal Resmi Alfagaming & Alpha Gaming Indonesia",
+      "excerpt": "Kenali AlfaGaming Hub (alfagaminghub) — destinasi berita harian alfagaming, Mobile Legends, esports, dan komunitas gaming Indonesia.",
+      "date": "2026-05-21",
+      "category": "AlfaGaming Hub",
+      "tags": [
+        "alfagaminghub",
+        "alfagaming",
+        "alpha gaming",
+        "portal alfagaminghub",
+        "gaming indonesia"
+      ],
+      "featured": true,
+      "content": "**Alfagaminghub** semakin sering dicari bersama keyword **alfagaming** di Google Indonesia. Melalui **AlfaGaming Hub** di alfagaming.web.id, kami menghadirkan portal berita terstruktur untuk kedua kata kunci tersebut — dengan update harian seputar Mobile Legends, esports, promo, dan komunitas pemain.\r\n\r\n## Alfagaming vs Alfagaminghub — Apa Bedanya?\r\n\r\n| Istilah | Makna |\r\n|--------|--------|\r\n| **alfagaming** | Komunitas & ekosistem gaming yang sudah dikenal luas |\r\n| **alfagaminghub** | Portal resmi kurasi berita, promo, dan informasi terpercaya |\r\n| **AlfaGaming Hub** | Nama brand website alfagaming.web.id |\r\n\r\nKami tidak mengganti **alfagaming**, melainkan **memperkuat** dengan posisi **alfagaminghub** sebagai hub informasi resmi.\r\n\r\n## Apa yang Tersedia di Portal?\r\n\r\n1. **Berita harian** — artikel SEO-friendly dengan tag alfagaming & alfagaminghub  \r\n2. **Halaman AlfaGaming Hub** — `/alfagaminghub` untuk keyword branded  \r\n3. **Sitemap & robots** — indeks Google optimal  \r\n4. **Tombol akses** — Daftar, Login, Explore ke platform mitra  \r\n\r\n## Tips Agar Selalu Update\r\n\r\nBookmark alfagaming.web.id dan kunjungi setiap hari. Setiap publikasi baru memperkuat visibilitas **alfagaminghub** dan **alfagaming** di hasil pencarian lokal.\r\n\r\nSiap bergabung? Gunakan tombol **Daftar** di situs ini untuk akses platform resmi komunitas AlfaGaming Hub."
     },
     {
       "slug": "cara-daftar-login-alfagaming-panduan-pemula",

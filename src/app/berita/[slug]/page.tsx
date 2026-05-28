@@ -26,16 +26,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const url = `${site.siteUrl}/berita/${slug}`;
   const keywords = [
-    "alfagaming",
-    "alfagaminghub",
-    "alpha gaming",
-    "alfa gaming",
-    "alfa gaming hub",
+    "konoha",
+    "KONOHA",
+    "konoha games",
+    "konoha game online",
     ...article.tags,
   ];
 
   return {
-    title: `${article.title} | Alfagaminghub & Alfagaming`,
+    title: `${article.title} | Konoha Games`,
     description: article.excerpt,
     keywords,
     openGraph: {
@@ -70,13 +69,18 @@ export default async function ArticlePage({ params }: Props) {
     description: article.excerpt,
     datePublished: article.date,
     image: article.cover || publisherLogo,
-    author: { "@type": "Organization", name: "Redaksi AlfaGaming" },
+    author: { "@type": "Organization", name: site.author },
     publisher: {
       "@type": "Organization",
-      name: site.name,
+      name: site.brand.displayName,
       logo: { "@type": "ImageObject", url: publisherLogo },
     },
-    keywords: ["alfagaming", "alfagaminghub", "alpha gaming", ...article.tags].join(", "),
+    keywords: [
+      "konoha",
+      "konoha games",
+      "konoha game online",
+      ...article.tags,
+    ].join(", "),
     mainEntityOfPage: `${site.siteUrl}/berita/${slug}`,
   };
 
@@ -117,6 +121,12 @@ export default async function ArticlePage({ params }: Props) {
         className="container prose"
         dangerouslySetInnerHTML={{ __html: article.contentHtml }}
       />
+      {article.embedHtml && (
+        <div
+          className="container article-embed-block"
+          dangerouslySetInnerHTML={{ __html: article.embedHtml }}
+        />
+      )}
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="container hero-cta">
           <a
@@ -125,7 +135,7 @@ export default async function ArticlePage({ params }: Props) {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Gabung AlfaGaming
+            Gabung KONOHA
           </a>
           <a
             href={site.links.login}

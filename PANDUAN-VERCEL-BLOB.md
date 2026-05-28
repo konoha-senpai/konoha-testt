@@ -1,4 +1,4 @@
-# Panduan Vercel Blob untuk AlfaGaming (pemula)
+# Panduan Vercel Blob untuk KONOHA (pemula)
 
 ## Yang perlu Anda pahami dulu
 
@@ -7,7 +7,7 @@ Di dashboard Vercel ada **contoh kode** seperti ini:
 - Halaman `AvatarUploadPage` (form upload foto)
 - API `/api/avatar/upload` (simpan file ke Blob)
 
-**Itu hanya contoh umum dari Vercel**, bukan kode yang wajib Anda copy ke project AlfaGaming.
+**Itu hanya contoh umum dari Vercel**, bukan kode yang wajib Anda copy ke project KONOHA.
 
 Project Anda **sudah punya** sistem sendiri:
 
@@ -16,7 +16,7 @@ Project Anda **sudah punya** sistem sendiri:
 | Simpan link Daftar / Login / Explore | `/admin` → Simpan Semua |
 | Simpan artikel | `/admin` → Tambah artikel |
 | Upload favicon / logo | `/admin` → Upload Favicon / Logo |
-| Simpan semua setting | File `alfagaming/store.json` di Blob (otomatis) |
+| Simpan semua setting | File `konoha/store.json` di Blob (otomatis) |
 
 Jadi **tidak perlu** membuat `AvatarUploadPage` atau `/api/avatar/upload` kecuali Anda ingin fitur upload avatar terpisah.
 
@@ -27,7 +27,7 @@ Jadi **tidak perlu** membuat `AvatarUploadPage` atau `/api/avatar/upload` kecual
 ### Langkah 1 — Pasang token di Vercel (bukan di kode)
 
 1. Login [vercel.com](https://vercel.com)
-2. Buka **project website** Anda (yang deploy dari GitHub `-alfagamingweb.id`)
+2. Buka **project website** Anda (yang deploy dari GitHub repo ini)
 3. Klik **Settings** → **Environment Variables**
 4. Klik **Add New**
    - **Key:** `BLOB_READ_WRITE_TOKEN`
@@ -53,7 +53,7 @@ Tanpa redeploy, token baru **belum** dipakai server.
 
 ### Langkah 3 — Pakai panel admin (bukan kode contoh Vercel)
 
-1. Buka: `https://alfagaming.web.id/admin`  
+1. Buka: `https://konohaslourtz.web.id/admin`  
    (atau URL `.vercel.app` Anda + `/admin`)
 2. Login dengan password **ADMIN_PASSWORD** (yang Anda set di Vercel env)
 3. Bagian **Link Tombol** → isi URL **Daftar**, **Login**, **Explore**
@@ -74,10 +74,10 @@ User pilih file → kirim ke /api/avatar/upload → put(filename, file) → dapa
 
 Digunakan kalau Anda mau halaman khusus upload gambar profil.
 
-### Project AlfaGaming (panel admin)
+### Project KONOHA (panel admin)
 
 ```
-Anda isi form di /admin → kirim ke /api/admin/store → put('alfagaming/store.json', data) → link & artikel tersimpan
+Anda isi form di /admin → kirim ke /api/admin/store → put('konoha/store.json', data) → link & artikel tersimpan
 ```
 
 Upload favicon/logo lewat `/api/admin/upload` (sudah ada, mirip contoh Vercel tapi untuk admin).
@@ -107,7 +107,7 @@ Kalau `BLOB_READ_WRITE_TOKEN: false` → token belum terpasang atau belum redepl
 Di Vercel **Storage** → Blob → **Browser**, setelah simpan berhasil harus ada file:
 
 ```
-alfagaming/store.json
+konoha/store.json
 ```
 
 ---

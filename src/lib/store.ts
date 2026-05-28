@@ -7,61 +7,34 @@ import {
   getBlobClientOptions,
   hasBlobConfigured,
 } from "./blob-client";
-import { siteConfig } from "../../site.config";
+import {
+  buildDefaultStore,
+  type SiteStore,
+  type StoreArticle,
+} from "./store-types";
+
+export type {
+  SiteStore,
+  StoreArticle,
+  StoreBrand,
+  StoreTheme,
+} from "./store-types";
+export { DEFAULT_BRAND, DEFAULT_THEME } from "./store-types";
 
 const storePath = path.join(process.cwd(), "data", "store.json");
 const articlesDir = path.join(process.cwd(), "content", "articles");
 const publicDir = path.join(process.cwd(), "public");
-const BLOB_STORE_PATH = "alfagaming/store.json";
+const BLOB_STORE_PATH = "konoha/store.json";
 
-export type StoreArticle = {
-  slug: string;
-  title: string;
-  excerpt: string;
-  date: string;
-  category: string;
-  tags: string[];
-  cover?: string;
-  featured?: boolean;
-  content: string;
-};
-
-export type SiteStore = {
-  links: {
-    join: string;
-    login: string;
-    explore: string;
-  };
-  favicon: string;
-  logo: string;
-  heroImage: string;
-  seo: {
-    siteTitle: string;
-    description: string;
-    keywords: string[];
-    ogImage: string;
-  };
-  articles: StoreArticle[];
-};
-
-const defaultStore: SiteStore = {
-  links: { ...siteConfig.links },
-  favicon: "/favicon.png",
-  logo: "/logo.png",
-  heroImage: "",
-  seo: {
-    siteTitle: `${siteConfig.name} — Portal Berita Alfagaming & Alfagaminghub Indonesia`,
-    description: siteConfig.description,
-    keywords: [...siteConfig.keywords],
-    ogImage: "/logo.png",
-  },
-  articles: [],
-};
+const defaultStore = buildDefaultStore();
 
 function parseTags(raw: unknown): string[] {
   if (Array.isArray(raw)) return raw.map(String);
   if (typeof raw === "string")
-    return raw.split(",").map((t) => t.trim()).filter(Boolean);
+    return raw
+      .split(",")
+      .map((t) => t.trim())
+      .filter(Boolean);
   return [];
 }
 
@@ -84,6 +57,7 @@ function importMarkdownArticles(): StoreArticle[] {
         cover: data.cover ? String(data.cover) : undefined,
         featured: Boolean(data.featured),
         content: content.trim(),
+        embedHtml: data.embedHtml ? String(data.embedHtml) : undefined,
       };
     });
 }
@@ -93,12 +67,57 @@ function mergeStore(parsed: Partial<SiteStore>): SiteStore {
     ...defaultStore,
     ...parsed,
     links: { ...defaultStore.links, ...parsed.links },
+    brand: { ...defaultStore.brand, ...parsed.brand },
+    theme: { ...defaultStore.theme, ...parsed.theme },
     seo: { ...defaultStore.seo, ...parsed.seo },
+    web: {
+      ...defaultStore.web,
+      ...parsed.web,
+      pageMeta: {
+        ...defaultStore.web.pageMeta,
+        ...parsed.web?.pageMeta,
+        berita: {
+          ...defaultStore.web.pageMeta.berita,
+          ...parsed.web?.pageMeta?.berita,
+        },
+        promo: {
+          ...defaultStore.web.pageMeta.promo,
+          ...parsed.web?.pageMeta?.promo,
+        },
+        panduan: {
+          ...defaultStore.web.pageMeta.panduan,
+          ...parsed.web?.pageMeta?.panduan,
+        },
+        komunitas: {
+          ...defaultStore.web.pageMeta.komunitas,
+          ...parsed.web?.pageMeta?.komunitas,
+        },
+        about: {
+          ...defaultStore.web.pageMeta.about,
+          ...parsed.web?.pageMeta?.about,
+        },
+        disclaimer: {
+          ...defaultStore.web.pageMeta.disclaimer,
+          ...parsed.web?.pageMeta?.disclaimer,
+        },
+        dmca: {
+          ...defaultStore.web.pageMeta.dmca,
+          ...parsed.web?.pageMeta?.dmca,
+        },
+        contact: {
+          ...defaultStore.web.pageMeta.contact,
+          ...parsed.web?.pageMeta?.contact,
+        },
+      },
+      pageContent: {
+        ...defaultStore.web.pageContent,
+        ...parsed.web?.pageContent,
+      },
+    },
     articles: parsed.articles ?? [],
   };
 }
 
-/** Override link dari Environment Variables (Vercel) */
 export function applyEnvLinks(store: SiteStore): SiteStore {
   const join = process.env.LINK_JOIN;
   const login = process.env.LINK_LOGIN;
@@ -153,7 +172,6 @@ async function readStoreFromBlob(): Promise<SiteStore | null> {
     const parsed = (await res.json()) as Partial<SiteStore>;
     return mergeStore(parsed);
   } catch {
-    /* File belum ada di Blob atau env belum valid — fallback ke data/store.json */
     return null;
   }
 }
@@ -222,7 +240,7 @@ export async function saveStore(store: SiteStore): Promise<void> {
       try {
         writeStoreToFile(store);
       } catch {
-        /* mirror ke file opsional */
+        /* mirror opsional */
       }
     }
     return;
@@ -234,7 +252,7 @@ export async function saveStore(store: SiteStore): Promise<void> {
   }
 
   throw new Error(
-    "Penyimpanan tidak tersedia di server ini. Aktifkan Vercel Blob: Project → Storage → Create Blob Store → Connect, lalu redeploy. Atau set LINK_JOIN, LINK_LOGIN, LINK_EXPLORE di Environment Variables untuk link tombol."
+    "Penyimpanan tidak tersedia di server ini. Aktifkan Vercel Blob: Project → Storage → Create Blob Store → Connect, lalu redeploy."
   );
 }
 
@@ -258,7 +276,7 @@ export async function createSlug(title: string): Promise<string> {
 
 export async function saveFaviconFile(buffer: Buffer): Promise<string> {
   if (hasBlobStorage()) {
-    const { url } = await put("alfagaming/favicon.png", buffer, {
+    const { url } = await put("konoha/favicon.png", buffer, {
       access: "public",
       addRandomSuffix: false,
       allowOverwrite: true,
@@ -274,7 +292,7 @@ export async function saveFaviconFile(buffer: Buffer): Promise<string> {
 
 export async function saveLogoFile(buffer: Buffer): Promise<string> {
   if (hasBlobStorage()) {
-    const { url } = await put("alfagaming/logo.png", buffer, {
+    const { url } = await put("konoha/logo.png", buffer, {
       access: "public",
       addRandomSuffix: false,
       allowOverwrite: true,

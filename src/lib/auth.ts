@@ -1,18 +1,18 @@
 import { createHash } from "crypto";
 import { cookies } from "next/headers";
 
-const COOKIE_NAME = "alfagaming_admin";
+const COOKIE_NAME = "konoha_admin";
 
 function sessionToken(): string {
   const secret =
     process.env.ADMIN_SECRET ||
     process.env.ADMIN_PASSWORD ||
     "ganti-password-ini";
-  return createHash("sha256").update(`alfagaming:${secret}`).digest("hex");
+  return createHash("sha256").update(`konoha:${secret}`).digest("hex");
 }
 
 export function verifyPassword(password: string): boolean {
-  const expected = process.env.ADMIN_PASSWORD || "alfagaming2026";
+  const expected = process.env.ADMIN_PASSWORD || "konoha2026";
   return password === expected;
 }
 

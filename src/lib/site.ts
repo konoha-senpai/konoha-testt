@@ -19,13 +19,21 @@ export async function getSiteSettings() {
     name: SEO_BRAND,
     nameAlt: siteConfig.name,
     domain: siteConfig.domain,
+    slotUrl: siteConfig.slotUrl,
     author: siteConfig.author,
+    contactEmail: siteConfig.contactEmail,
     locale: siteConfig.locale,
     links: store.links,
+    social: siteConfig.social,
     favicon: store.favicon || "/favicon.png",
     logo: store.logo || "/logo.png",
     heroImage: store.heroImage,
+    brand: store.brand,
+    theme: store.theme,
+    web: store.web,
     seo,
     siteUrl,
   };
 }
+
+export type SiteSettings = Awaited<ReturnType<typeof getSiteSettings>>;

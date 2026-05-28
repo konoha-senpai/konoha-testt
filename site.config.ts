@@ -3,41 +3,42 @@
  * Deploy ulang ke Vercel setelah mengedit (atau trigger redeploy).
  */
 export const siteConfig = {
-  name: "AlfaGaming Hub",
-  domain: "alfagaming.web.id",
+  name: "KonohaSlourtz",
+  domain: "konohaslourtz.web.id",
+  subdomainSlot: "slot.konohaslourtz.web.id",
+  slotUrl: "https://slot.konohaslourtz.web.id",
   description:
-    "AlfaGaming Hub (alfagaminghub) — portal berita harian alfagaming, alpha gaming, Mobile Legends, esports, dan komunitas gaming Indonesia.",
+    "KonohaSlourtz — portal berita game, tips pro player, dan komunitas esports terpercaya. Update patch, panduan MLBB, build item, dan jadwal turnamen gaming Indonesia.",
   keywords: [
-    "alfagaming",
-    "alfagaminghub",
-    "alfa gaming hub",
-    "alfagaming hub",
-    "alpha gaming",
-    "alfa gaming",
-    "berita alfagaming",
-    "berita alfagaminghub",
-    "alfagaming indonesia",
-    "alfagaminghub indonesia",
-    "portal alfagaming",
-    "portal alfagaminghub",
-    "mobile legends news",
+    "konohaslourtz",
+    "KonohaSlourtz",
+    "konoha",
+    "konoha games",
+    "tips trik mlbb terbaru",
+    "update patch note game",
+    "panduan strategi pro player",
+    "berita esports indonesia",
+    "build item terbaik",
+    "jadwal turnamen gaming",
+    "mobile legends",
     "gaming indonesia",
-    "esports indonesia",
-    "komunitas gaming",
   ],
   locale: "id_ID",
-  author: "Redaksi AlfaGaming Hub",
+  author: "Redaksi KonohaSlourtz",
+  contactEmail: "kontak@konohaslourtz.web.id",
 
-  /** Tombol aksi — ganti URL di bawah ini kapan saja */
+  /** CTA platform main (subdomain slot) */
   links: {
-    join: "https://example.com/daftar",
-    login: "https://example.com/login",
-    explore: "https://example.com/jelajahi",
+    join: "https://slot.konohaslourtz.web.id/daftar",
+    login: "https://slot.konohaslourtz.web.id/login",
+    explore: "https://slot.konohaslourtz.web.id",
   },
 
   social: {
+    telegram: "https://t.me/konohaslourtz",
     twitter: "",
     instagram: "",
+    discord: "",
   },
 } as const;
 

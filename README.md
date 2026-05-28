@@ -1,109 +1,87 @@
-# AlfaGaming — alfagaming.web.id
+# KonohaSlourtz — konohaslourtz.web.id
 
-Portal berita harian Next.js untuk SEO **alfagaming** & **alpha gaming**, dengan panel kontrol admin.
+Portal berita game & esports dengan tema classic merah-orange-emas. Panel admin lengkap untuk mengelola brand, tema, SEO per halaman, keyword running text, sidebar kategori, dan artikel.
 
 ## Fitur
 
-- Tema orange / gold / blue + aksen putih (sesuai logo)
-- Logo & favicon dari `public/logo.png`
-- Panel admin: **http://localhost:3000/admin**
-- Kelola artikel, link tombol, foto hero, favicon, SEO
-- Sitemap & JSON-LD otomatis
+- **Brand KonohaSlourtz** — keyword fokus esports & tips pro player
+- **Tema classic** — nuansa cina classic (merah, orange, emas)
+- **Struktur unik** — running text, bento grid, magazine layout + sidebar, Fresh Drops responsive
+- **Panel admin** (`/admin`) — tab Brand & Tema, Media & Link, SEO, Web Manager, Artikel
+- **Embed ringan** — YouTube/Twitch via URL atau `[embed](url)` di markdown
 
-## Panel Kontrol (`/admin`)
+## Panel Admin
 
-1. Jalankan `npm run dev`
-2. Buka **http://localhost:3001/admin** (atau port yang aktif)
-3. Login dengan password default: **`alfagaming2026`**
-4. Ganti password via file `.env`:
+1. Buka `/admin`
+2. Password default: **`konoha2026`** (ubah via `ADMIN_PASSWORD` di `.env`)
+3. Atur brand, warna tema, link tombol, SEO, web manager, artikel
+4. Klik **Simpan Semua Perubahan**
 
-```env
-ADMIN_PASSWORD=password-anda-yang-kuat
-ADMIN_SECRET=rahasia-session-opsional
-```
+### Web Manager (baru)
 
-### Yang bisa dikelola
+Di tab **Web Manager**, kamu bisa ubah:
 
-| Fitur | Keterangan |
-|--------|------------|
-| **Link** | Daftar, Login, Explore |
-| **Foto hero** | URL direct link gambar di beranda |
-| **Favicon / Logo** | Upload file atau edit path |
-| **SEO** | Judul, deskripsi, keywords (alfagaming, alpha gaming, dll.) |
-| **Artikel** | Tambah/hapus berita (Markdown) + cover image URL |
+- Running text (ticker atas homepage)
+- Judul section (`Spotlight`, `Fresh Drops`)
+- Sidebar (`Kategori`, `Top Keywords`) + isi itemnya
+- SEO banner homepage
+- **Meta per halaman**: `berita`, `promo`, `panduan`, `komunitas`, `about`, `disclaimer`, `dmca`, `contact`
+- **Konten intro per halaman** (judul/isi HTML ringan yang tampil di halaman)
 
-Setelah edit → klik **Simpan Semua Perubahan**.
+### Cara edit keyword & metadata HTML halaman
 
-Data tersimpan di **`data/store.json`**.
+1. Buka `/admin` → tab **Web Manager**
+2. Scroll ke blok **Page SEO & HTML Content**
+3. Pilih halaman (contoh: `Promo`)
+4. Isi:
+   - `Meta title`
+   - `Meta description`
+   - `Meta keywords` (pisah koma)
+   - `Intro/isi halaman`
+5. Klik **Simpan Semua Perubahan**
 
-### Deploy Vercel — wajib aktifkan Blob Storage
+Perubahan akan mempengaruhi metadata HTML (`<title>`, deskripsi, keyword) dan konten intro halaman tersebut.
 
-Di Vercel, filesystem **tidak bisa ditulis**. Agar panel admin bisa simpan link/artikel:
+### Embed di artikel
 
-1. Buka project di **Vercel Dashboard**
-2. **Storage** → **Create Database / Store** → pilih **Blob**
-3. **Connect** ke project (env `BLOB_READ_WRITE_TOKEN` otomatis terisi)
-4. **Redeploy**
+- Tempel URL YouTube di tab Artikel → **+ Embed**
+- Atau di markdown: `[embed](https://www.youtube.com/watch?v=VIDEO_ID)`
 
-Tanpa Blob, simpan dari `/admin` akan error 500.
+## Konfigurasi
 
-### Error: "Vercel Blob: This store does not exist"
+| File | Fungsi |
+|------|--------|
+| `site.config.ts` | Domain, keyword dasar, link default |
+| `data/store.json` | Data runtime (artikel, tema, brand, web manager) |
+| `.env` | `ADMIN_PASSWORD`, `LINK_JOIN`, `LINK_LOGIN`, `LINK_EXPLORE` |
 
-Environment variable Blob **tidak cocok** dengan store yang aktif. Perbaikan:
+## Jalankan lokal
 
-1. **Project** (bukan halaman Blob) → **Settings** → **Environment Variables**
-2. **Hapus** semua variable ini (Production + Preview):  
-   `BLOB_READ_WRITE_TOKEN`, `BLOB_STORE_ID`, `BLOB_WEBHOOK_PUBLIC_KEY`
-3. Buka **Storage** → Blob store Anda → tab **Projects** → **Connect to Project** lagi
-4. **Deployments** → **Redeploy** (centang **Use existing Build Cache** = OFF)
-5. Cek lagi env: harus ada `BLOB_READ_WRITE_TOKEN` dan `BLOB_STORE_ID` yang **baru**
-6. `/admin` → simpan ulang
-
-Setelah deploy, login `/admin` lalu buka `/api/admin/blob-status` untuk cek env terpasang.
-
-**Alternatif cepat (hanya link tombol):** set di Vercel → Settings → Environment Variables:
-
-```
-LINK_JOIN=https://...
-LINK_LOGIN=https://...
-LINK_EXPLORE=https://...
-```
-
-Lalu redeploy — tombol Daftar/Login/Explore langsung berubah tanpa panel.
-
-## Ubah Link Tombol (alternatif cepat)
-
-Edit `site.config.ts` atau lewat panel admin.
-
-## Panduan pemula Vercel Blob
-
-Bingung dengan contoh kode `AvatarUploadPage` di dashboard Vercel?  
-Baca **[PANDUAN-VERCEL-BLOB.md](./PANDUAN-VERCEL-BLOB.md)** — penjelasan bahasa Indonesia, langkah demi langkah.
-
-Ringkas: **tidak perlu** copy contoh itu. Cukup pasang `BLOB_READ_WRITE_TOKEN` di Vercel → redeploy → kelola lewat `/admin`.
-
-## Development
-
-```powershell
-cd "c:\Users\IrisXe\Desktop\alfagaming.web.id"
+```bash
 npm install
 npm run dev
 ```
 
-## Deploy ke Vercel
+Buka http://localhost:3000
+
+## Deploy Vercel
 
 1. Push ke GitHub
-2. Import di Vercel → Next.js
-3. Environment Variables: `ADMIN_PASSWORD`, `ADMIN_SECRET`
-4. Domain: **alfagaming.web.id**
-5. Pastikan `data/store.json` dan `public/logo.png` ada di repo
+2. Import project di Vercel
+3. Set `ADMIN_PASSWORD` di Environment Variables
+4. (Opsional) Connect **Blob Storage** untuk persistensi admin di production
+5. Domain: **konohaslourtz.web.id** (sesuaikan di `site.config.ts`)
 
-## Struktur
+## Halaman
 
-```
-public/logo.png, favicon.png   ← logo & favicon
-data/store.json                ← data situs (artikel, SEO, link)
-site.config.ts                 ← default fallback
-src/app/admin/                 ← panel kontrol
-content/articles/*.md          ← artikel awal (di-import ke store)
-```
+| Path | Keterangan |
+|------|------------|
+| `/` | Beranda — hero, bento, berita |
+| `/komunitas` | Landing komunitas |
+| `/portal-konoha` | Redirect legacy ke `/komunitas` |
+| `/alfagaminghub` | Redirect legacy ke `/komunitas` |
+| `/berita/[slug]` | Artikel |
+| `/promo` | Arsip promo |
+| `/panduan` | Arsip panduan |
+| `/about` `/disclaimer` `/dmca` `/contact` | Legal pages |
+| `/admin` | Panel kontrol |

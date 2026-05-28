@@ -1,34 +1,27 @@
 import { siteConfig } from "../../site.config";
 
-/** Brand & keyword utama — alfagaming + alfagaminghub */
-export const SEO_BRAND = "AlfaGaming Hub";
-export const SEO_BRAND_ALT = "AlfaGaming";
+export const SEO_BRAND = "KonohaSlourtz";
+export const SEO_BRAND_ALT = "Konoha Slourtz";
 
 export const SEO_KEYWORDS = [
-  "alfagaming",
-  "alfagaminghub",
-  "alfa gaming hub",
-  "alfagaming hub",
-  "alpha gaming",
-  "alfa gaming",
-  "berita alfagaming",
-  "berita alfagaminghub",
-  "portal alfagaming",
-  "portal alfagaminghub",
-  "alfagaming indonesia",
-  "alfagaminghub indonesia",
-  "mobile legends news",
-  "mobile legends indonesia",
-  "gaming indonesia",
+  "konohaslourtz",
+  "KonohaSlourtz",
+  "konoha",
+  "konoha games",
+  "tips trik mlbb terbaru",
+  "update patch note game",
+  "panduan strategi pro player",
+  "berita esports indonesia",
+  "build item terbaik",
+  "jadwal turnamen gaming",
+  "mobile legends",
   "esports indonesia",
-  "komunitas alfagaming",
-  "komunitas alfagaminghub",
+  "gaming indonesia",
 ] as const;
 
 export const SEO_DEFAULT = {
-  siteTitle: `${SEO_BRAND} — Portal Berita Alfagaming & Alfagaminghub Indonesia`,
-  description:
-    "AlfaGaming Hub (alfagaminghub) — portal berita harian alfagaming & alpha gaming Indonesia. Update Mobile Legends, esports, promo, dan komunitas pemain di alfagaming.web.id.",
+  siteTitle: `${SEO_BRAND} — Portal Berita Game & Esports Indonesia`,
+  description: siteConfig.description,
   keywords: [...SEO_KEYWORDS],
   ogImage: "/logo.png",
 };
@@ -37,14 +30,16 @@ export function getSiteUrl(): string {
   return `https://${siteConfig.domain}`;
 }
 
-/** Gabungkan keyword dari store admin dengan keyword inti */
 export function mergeSeoKeywords(custom: string[]): string[] {
-  const base = new Set<string>([...SEO_KEYWORDS, ...custom.map((k) => k.trim().toLowerCase())]);
+  const base = new Set<string>([
+    ...SEO_KEYWORDS,
+    ...custom.map((k) => k.trim().toLowerCase()),
+  ]);
   return Array.from(base).filter(Boolean);
 }
 
 export function buildPageTitle(pageTitle: string): string {
-  return `${pageTitle} | ${SEO_BRAND} — Alfagaming & Alfagaminghub`;
+  return `${pageTitle} | ${SEO_BRAND}`;
 }
 
-export const SEO_HUB_PATH = "/alfagaminghub";
+export const SEO_HUB_PATH = "/komunitas";
