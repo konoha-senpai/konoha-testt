@@ -39,27 +39,31 @@ function parseTags(raw: unknown): string[] {
 }
 
 function importMarkdownArticles(): StoreArticle[] {
-  if (!fs.existsSync(articlesDir)) return [];
-  return fs
-    .readdirSync(articlesDir)
-    .filter((f) => f.endsWith(".md"))
-    .map((file) => {
-      const raw = fs.readFileSync(path.join(articlesDir, file), "utf8");
-      const { data, content } = matter(raw);
-      const slug = file.replace(/\.md$/, "");
-      return {
-        slug,
-        title: String(data.title ?? slug),
-        excerpt: String(data.excerpt ?? ""),
-        date: String(data.date ?? new Date().toISOString().slice(0, 10)),
-        category: String(data.category ?? "Berita"),
-        tags: parseTags(data.tags),
-        cover: data.cover ? String(data.cover) : undefined,
-        featured: Boolean(data.featured),
-        content: content.trim(),
-        embedHtml: data.embedHtml ? String(data.embedHtml) : undefined,
-      };
-    });
+  try {
+    if (!fs.existsSync(articlesDir)) return [];
+    return fs
+      .readdirSync(articlesDir)
+      .filter((f) => f.endsWith(".md"))
+      .map((file) => {
+        const raw = fs.readFileSync(path.join(articlesDir, file), "utf8");
+        const { data, content } = matter(raw);
+        const slug = file.replace(/\.md$/, "");
+        return {
+          slug,
+          title: String(data.title ?? slug),
+          excerpt: String(data.excerpt ?? ""),
+          date: String(data.date ?? new Date().toISOString().slice(0, 10)),
+          category: String(data.category ?? "Berita"),
+          tags: parseTags(data.tags),
+          cover: data.cover ? String(data.cover) : undefined,
+          featured: Boolean(data.featured),
+          content: content.trim(),
+          embedHtml: data.embedHtml ? String(data.embedHtml) : undefined,
+        };
+      });
+  } catch {
+    return [];
+  }
 }
 
 function mergeStore(parsed: Partial<SiteStore>): SiteStore {
@@ -150,8 +154,8 @@ function hasBlobStorage(): boolean {
 }
 
 function readStoreFromFile(): SiteStore | null {
-  if (!fs.existsSync(storePath)) return null;
   try {
+    if (!fs.existsSync(storePath)) return null;
     const parsed = JSON.parse(
       fs.readFileSync(storePath, "utf8")
     ) as Partial<SiteStore>;
@@ -200,37 +204,49 @@ function writeStoreToFile(store: SiteStore): void {
 }
 
 export async function getStore(): Promise<SiteStore> {
-  let store: SiteStore | null = null;
+  try {
+    let store: SiteStore | null = null;
 
-  if (hasBlobStorage()) {
-    store = await readStoreFromBlob();
-  }
-
-  if (!store) {
-    store = readStoreFromFile();
-  }
-
-  if (!store) {
-    store = {
-      ...defaultStore,
-      articles: importMarkdownArticles(),
-    };
-    if (canWriteFilesystem()) {
-      writeStoreToFile(store);
-    }
-  }
-
-  if (store.articles.length === 0) {
-    const imported = importMarkdownArticles();
-    if (imported.length > 0) {
-      store = { ...store, articles: imported };
-      if (canWriteFilesystem()) {
-        writeStoreToFile(store);
+    if (hasBlobStorage()) {
+      try {
+        store = await readStoreFromBlob();
+      } catch (err) {
+        console.error("Blob read error:", err);
       }
     }
-  }
 
-  return applyEnvLinks(store);
+    if (!store) {
+      store = readStoreFromFile();
+    }
+
+    if (!store) {
+      store = {
+        ...defaultStore,
+        articles: importMarkdownArticles(),
+      };
+      if (canWriteFilesystem()) {
+        try { writeStoreToFile(store); } catch {}
+      }
+    }
+
+    if (store.articles.length === 0) {
+      const imported = importMarkdownArticles();
+      if (imported.length > 0) {
+        store = { ...store, articles: imported };
+        if (canWriteFilesystem()) {
+          try { writeStoreToFile(store); } catch {}
+        }
+      }
+    }
+
+    return applyEnvLinks(store);
+  } catch (err) {
+    console.error("Fatal error in getStore:", err);
+    return {
+      ...defaultStore,
+      articles: [],
+    };
+  }
 }
 
 export async function saveStore(store: SiteStore): Promise<void> {
